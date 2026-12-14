@@ -1,0 +1,360 @@
+{
+  "_comment": "Bimster Parse Server schema. Apply with backend/scripts/setup-parse.mjs against a Parse Server (Back4App or self-hosted) using the master key.",
+  "classes": [
+    {
+      "className": "Reading",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "person": {
+          "type": "String",
+          "required": true
+        },
+        "sys": {
+          "type": "Number",
+          "required": true
+        },
+        "dia": {
+          "type": "Number",
+          "required": true
+        },
+        "pulse": {
+          "type": "Number"
+        },
+        "takenAt": {
+          "type": "Date",
+          "required": true
+        },
+        "note": {
+          "type": "String"
+        },
+        "source": {
+          "type": "String"
+        },
+        "cat": {
+          "type": "String"
+        },
+        "owner": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "clinic": {
+          "type": "String"
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        }
+      }
+    },
+    {
+      "className": "Patient",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "owner": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "clinic": {
+          "type": "String"
+        },
+        "note": {
+          "type": "String"
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        }
+      }
+    },
+    {
+      "className": "Device",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "model": {
+          "type": "String"
+        },
+        "serial": {
+          "type": "String"
+        },
+        "owner": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        }
+      }
+    },
+    {
+      "className": "Clinic",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        }
+      }
+    },
+    {
+      "className": "SimPatient",
+      "_comment": "Simulation patients (Peterson, Jackobe). Written by /api/simulations with the master key only.",
+      "fields": {
+        "patientId": { "type": "String", "required": true },
+        "name": { "type": "String", "required": true },
+        "age": { "type": "Number" },
+        "sex": { "type": "String" },
+        "heightCm": { "type": "Number" },
+        "weightKg": { "type": "Number" },
+        "bmi": { "type": "Number" },
+        "diagnosis": { "type": "String" },
+        "scenario": { "type": "String" },
+        "kind": { "type": "String" }
+      },
+      "classLevelPermissions": {
+        "find": { "requiresAuthentication": true },
+        "get": { "requiresAuthentication": true },
+        "create": {},
+        "update": {},
+        "delete": {}
+      }
+    },
+    {
+      "className": "VitalSign",
+      "_comment": "One 15-minute record per row from the simulation CSV files.",
+      "fields": {
+        "patientId": { "type": "String", "required": true },
+        "patientName": { "type": "String" },
+        "recordId": { "type": "Number", "required": true },
+        "takenAt": { "type": "Date", "required": true },
+        "sys": { "type": "Number" },
+        "dia": { "type": "Number" },
+        "map": { "type": "Number" },
+        "pulsePressure": { "type": "Number" },
+        "hr": { "type": "Number" },
+        "spo2": { "type": "Number" },
+        "rr": { "type": "Number" },
+        "temp": { "type": "Number" },
+        "activity": { "type": "String" },
+        "posture": { "type": "String" },
+        "sleep": { "type": "String" },
+        "stress": { "type": "Number" },
+        "steps": { "type": "Number" },
+        "salt": { "type": "Number" },
+        "medication": { "type": "String" },
+        "symptoms": { "type": "String" },
+        "bpCategory": { "type": "String" },
+        "alertLevel": { "type": "String" },
+        "expectedAlerts": { "type": "Array" },
+        "period": { "type": "String" },
+        "testScenario": { "type": "String" },
+        "notes": { "type": "String" },
+        "scenario": { "type": "String" },
+        "source": { "type": "String" }
+      },
+      "classLevelPermissions": {
+        "find": { "requiresAuthentication": true },
+        "get": { "requiresAuthentication": true },
+        "create": {},
+        "update": {},
+        "delete": {}
+      }
+    },
+    {
+      "className": "SimulationRun",
+      "_comment": "Result of one simulation run: summary, validation against expected alerts, alert delivery.",
+      "fields": {
+        "scenario": { "type": "String", "required": true },
+        "patient": { "type": "Pointer", "targetClass": "SimPatient" },
+        "patientId": { "type": "String" },
+        "patientName": { "type": "String" },
+        "records": { "type": "Number" },
+        "measured": { "type": "Number" },
+        "alerts": { "type": "Number" },
+        "critical": { "type": "Number" },
+        "warnings": { "type": "Number" },
+        "valid": { "type": "Boolean" },
+        "precision": { "type": "Number" },
+        "recall": { "type": "Number" },
+        "levelAgreement": { "type": "Number" },
+        "summary": { "type": "Object" },
+        "validation": { "type": "Object" },
+        "startedAt": { "type": "Date" },
+        "durationMs": { "type": "Number" },
+        "delivery": { "type": "String" },
+        "deliveredAt": { "type": "Date" },
+        "owner": { "type": "Pointer", "targetClass": "_User" }
+      },
+      "classLevelPermissions": {
+        "find": { "requiresAuthentication": true },
+        "get": { "requiresAuthentication": true },
+        "create": {},
+        "update": {},
+        "delete": {}
+      }
+    },
+    {
+      "className": "PatientAlert",
+      "_comment": "Alerts raised by the simulation engine, one row per flagged 15-minute record.",
+      "fields": {
+        "run": { "type": "Pointer", "targetClass": "SimulationRun" },
+        "patientId": { "type": "String", "required": true },
+        "patientName": { "type": "String" },
+        "recordId": { "type": "Number" },
+        "takenAt": { "type": "Date" },
+        "codes": { "type": "Array" },
+        "level": { "type": "String" },
+        "message": { "type": "String" },
+        "sys": { "type": "Number" },
+        "dia": { "type": "Number" },
+        "hr": { "type": "Number" },
+        "spo2": { "type": "Number" },
+        "temp": { "type": "Number" },
+        "testScenario": { "type": "String" },
+        "symptoms": { "type": "String" },
+        "status": { "type": "String" }
+      },
+      "classLevelPermissions": {
+        "find": { "requiresAuthentication": true },
+        "get": { "requiresAuthentication": true },
+        "create": {},
+        "update": {},
+        "delete": {}
+      }
+    }
+  ],
+  "userFields": {
+    "_comment": "Extra columns to add on _User via the dashboard or the setup script.",
+    "role": {
+      "type": "String",
+      "default": "patient",
+      "values": [
+        "patient",
+        "clinician"
+      ]
+    },
+    "name": {
+      "type": "String"
+    },
+    "clinic": {
+      "type": "String"
+    },
+    "avatar": {
+      "type": "String"
+    }
+  },
+  "roles": [
+    "clinician"
+  ]
+}

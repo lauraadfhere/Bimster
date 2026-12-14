@@ -1,0 +1,13 @@
+date,time,systolic,diastolic,pulse,person,note,source
+2026-12-01,07:30,128,82,74,Example,,example
+2026-12-01,20:15,134,86,78,Example,after work,example
+2026-12-02,07:25,124,79,72,Example,,example
+2026-12-02,20:00,131,83,76,Example,,example
+2026-12-03,07:40,142,91,80,Example,poor sleep,example
+2026-12-03,20:30,138,88,79,Example,,example
+2026-12-04,07:20,126,78,70,Example,,example
+2026-12-04,20:10,129,81,73,Example,,example
+2026-12-05,08:00,118,76,68,Example,weekend,example
+2026-12-05,19:45,122,78,71,Example,,example
+2026-12-06,08:10,116,74,67,Example,,example
+2026-12-06,20:00,125,79,72,Example,,example

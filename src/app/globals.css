@@ -1,0 +1,277 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-archivo), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --color-crimson: var(--crimson);
+  --color-crimson-deep: var(--crimson-deep);
+  --color-steel: var(--steel);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-bright: var(--brand-bright);
+  --color-sys: var(--sys);
+  --color-dia: var(--dia);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --crimson: #910000;
+  --crimson-deep: #5e0000;
+  --crimson-tint: #f7ebeb;
+  --steel: #828282;
+  --steel-tint: #ededed;
+  --ink: #1c1c1e;
+  --brand: #001891;
+  --brand-deep: #00106a;
+  --brand-bright: #2b4fe0;
+  --sys: #910000;
+  --dia: #828282;
+  --background: #f4f4f5;
+  --foreground: oklch(0.22 0.03 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 262);
+  --primary: #001891;
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0.01 258);
+  --secondary-foreground: oklch(0.28 0.06 262);
+  --muted: oklch(0.955 0.01 258);
+  --muted-foreground: oklch(0.5 0.04 260);
+  --accent: oklch(0.95 0.025 265);
+  --accent-foreground: oklch(0.3 0.15 265);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.015 258);
+  --input: oklch(0.9 0.015 258);
+  --ring: #001891;
+  --chart-1: #910000;
+  --chart-2: #828282;
+  --chart-3: oklch(0.7 0.15 160);
+  --chart-4: oklch(0.72 0.18 85);
+  --chart-5: oklch(0.55 0.2 20);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0.003 250);
+  --sidebar-foreground: oklch(0.22 0.03 262);
+  --sidebar-primary: #001891;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.95 0.025 265);
+  --sidebar-accent-foreground: oklch(0.3 0.15 265);
+  --sidebar-border: oklch(0.9 0.015 258);
+  --sidebar-ring: #001891;
+}
+
+/* dashboard palette: crimson owns action, selection and the primary data series; steel grey carries the secondary
+ * series and structure. #828282 is 3.9:1 on white, so small body text uses the darker --muted-foreground instead. */
+.bm-dash {
+  --brand: #910000;
+  --brand-deep: #5e0000;
+  --brand-bright: #b31212;
+  --primary: #910000;
+  --primary-foreground: #ffffff;
+  --ring: #910000;
+  --accent: #f7ebeb;
+  --accent-foreground: #910000;
+  --secondary: #f1f1f1;
+  --secondary-foreground: #1c1c1e;
+  --muted: #f1f1f1;
+  --muted-foreground: #5c5c5c;
+  --border: #e3e3e3;
+  --input: #d4d4d4;
+  --foreground: #1c1c1e;
+  --card-foreground: #1c1c1e;
+  --background: #f3f3f3;
+  --sidebar-primary: #910000;
+  --sidebar-ring: #910000;
+  background: var(--background);
+}
+.bm-dash ::selection {
+  background: #910000;
+  color: #fff;
+}
+.bm-dash ::-webkit-scrollbar-thumb {
+  background: #c9c9c9;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.bm-dash ::-webkit-scrollbar-thumb:hover {
+  background: #828282;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.bm-dash :focus-visible {
+  outline-color: #910000;
+}
+.bm-dash input[type="range"] {
+  accent-color: #910000;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-archivo), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+    font-variation-settings: "wdth" 108;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: #001891;
+    color: oklch(0.985 0 0);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.82 0.02 258);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.7 0.04 260);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@theme {
+  --shadow-depth-1: 0 1px 2px rgb(28 28 30 / 0.06), 0 2px 6px -1px rgb(28 28 30 / 0.08);
+  --shadow-depth-2: 0 1px 2px rgb(28 28 30 / 0.06), 0 10px 24px -10px rgb(28 28 30 / 0.18);
+  --shadow-depth-3: 0 2px 4px rgb(28 28 30 / 0.07), 0 24px 48px -18px rgb(28 28 30 / 0.32);
+}
+
+@layer base {
+  [data-slot="card"] {
+    box-shadow: var(--shadow-depth-2);
+    border-color: transparent;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* figures: wide, heavy Archivo with lining tabular numerals */
+  .bm-figure {
+    font-family: var(--font-archivo), var(--font-jakarta), ui-sans-serif, sans-serif;
+    font-variation-settings: "wdth" 112;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.01em;
+  }
+  /* strong grey application header */
+  .bm-hero {
+    background: #232326;
+  }
+  .bm-dash .bm-hero {
+    background: #232326;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 6px 16px -10px rgb(0 0 0 / 0.35);
+  }
+  /* dashboard: square, flat form fields; cards, buttons and menus keep their radius */
+  .bm-square :where([data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], input, select, textarea) {
+    border-radius: 0;
+  }
+  .bm-square :where([data-slot="card"]) {
+    border-radius: 0.875rem;
+  }
+  .bm-square :where([data-slot="button"]) {
+    border-radius: 0.5rem;
+  }
+  .bm-square :where([data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], input:not([type="checkbox"], [type="radio"], [type="file"]), select) {
+    min-height: 2.5rem;
+    border-color: #d4d4d8;
+    background: #fff;
+    box-shadow: none;
+  }
+  .bm-square :where([data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], input, select):focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 1px var(--ring);
+    outline: none;
+  }
+  .bm-progress {
+    animation: bm-progress 8s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+  }
+  .bm-spoke {
+    opacity: 0.12;
+    animation: bm-fade 1.2s linear infinite;
+  }
+}
+
+@keyframes bm-progress {
+  0% { width: 0; }
+  10% { width: 35%; }
+  100% { width: 92%; }
+}
+
+@keyframes bm-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-progress {
+    animation: bm-progress 8s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+  }
+  .bm-spoke { animation-duration: 3.6s; }
+}
